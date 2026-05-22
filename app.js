@@ -1,163 +1,387 @@
 const brands = [
+  { name: "Wendy's", mark: "W", accent: "#ef476f", crises: [] },
+  { name: "Netflix", mark: "N", accent: "#e50914", crises: [] },
+  { name: "Tesla", mark: "T", accent: "#118ab2", crises: [] },
+  { name: "Target", mark: "O", accent: "#d90429", crises: [] },
+  { name: "Chipotle", mark: "C", accent: "#9b5a2e", crises: [] },
+  { name: "Apple", mark: "A", accent: "#4b5563", crises: [] },
+  { name: "Starbucks", mark: "S", accent: "#00754a", crises: [] },
+  { name: "Nike", mark: "N", accent: "#111827", crises: [] },
+  { name: "Delta Airlines", mark: "D", accent: "#1d4ed8", crises: [] }
+];
+const realisticBrandCrises = {
+  "Wendy's": [
+    {
+      title: "Some stores are running out of beef.",
+      detail: "Lunch rush is starting soon, and customers may not get what they ordered.",
+      choices: [
+        { label: "Push chicken sandwiches in affected stores", type: "Menu Shift", cash: 5, hype: -6, vibe: -4, explain: "Revenue holds up a little, but customers notice the missing basics." },
+        { label: "Tell teams to say everything is normal", type: "Comms", cash: 3, hype: -13, vibe: -12, explain: "It saves face briefly while putting store employees in awkward conversations." },
+        { label: "Offer a small credit for unavailable items", type: "Customer Care", cash: -12, hype: 8, vibe: 6, explain: "Customers get a clear make-good and staff have a simple, honest answer." },
+        { label: "Run a national discount anyway", type: "Promotion", cash: -18, hype: 12, vibe: -7, explain: "The discount creates demand right where stores are least ready for it." }
+      ]
+    },
+    {
+      title: "The app is sending customers to the wrong store.",
+      detail: "Customers are mad, and employees are fixing orders by hand.",
+      choices: [
+        { label: "Disable pickup-time estimates for one day", type: "Product", cash: -7, hype: -3, vibe: 8, explain: "It reduces pressure on stores but makes the app feel less useful." },
+        { label: "Refund affected orders and publish an app fix", type: "Operations", cash: -13, hype: 12, vibe: 10, explain: "The fix addresses the bug and the refund keeps customers from blaming the crew." },
+        { label: "Have stores remake any disputed order", type: "Store Policy", cash: -17, hype: 7, vibe: -11, explain: "Customers calm down, but the workload lands on already busy teams." },
+        { label: "Send a lighthearted apology email", type: "Comms", cash: -3, hype: 4, vibe: -3, explain: "The tone helps a little, but it does not solve the operational problem." }
+      ]
+    },
+    {
+      title: "Drive-thru lines are slow at night.",
+      detail: "Stores do not have enough people working after 9 p.m.",
+      choices: [
+        { label: "Cut late-night hours in low-volume stores", type: "Scheduling", cash: 8, hype: -9, vibe: 5, explain: "Labor stress falls, but some customers lose a convenient option." },
+        { label: "Offer bonuses during the busiest windows", type: "Scheduling", cash: -11, hype: 7, vibe: 14, explain: "It targets the problem hours and gives employees a reason to take tougher shifts." },
+        { label: "Ask managers to cover gaps personally", type: "Internal", cash: 7, hype: 1, vibe: -18, explain: "The stores stay open, but manager burnout rises quickly." },
+        { label: "Launch an ad about faster service", type: "Marketing", cash: -9, hype: 8, vibe: -7, explain: "More demand arrives before the service problem is fixed." }
+      ]
+    }
+  ],
+  Netflix: [
+    {
+      title: "A big new show is not loading for some fans.",
+      detail: "People are posting error messages, and support is getting flooded.",
+      choices: [
+        { label: "Give credits and share when it will be fixed", type: "Customer Care", cash: -14, hype: 13, vibe: 8, explain: "Customers get money back and support has a clear answer." },
+        { label: "Tell viewers to restart their routers", type: "Support", cash: 2, hype: -17, vibe: -9, explain: "It deflects blame and increases frustration for both customers and support teams." },
+        { label: "Move the premiere globally by one hour", type: "Scheduling", cash: -6, hype: -10, vibe: 6, explain: "The team gets breathing room, but unaffected fans feel punished." },
+        { label: "Buy emergency ads for the show", type: "Marketing", cash: -16, hype: 9, vibe: -4, explain: "The campaign stays loud while the viewing issue remains unresolved." }
+      ]
+    },
+    {
+      title: "Customers do not understand the sharing rules.",
+      detail: "Families and students are asking why their accounts are blocked.",
+      choices: [
+        { label: "Add a cheap extra-account option", type: "Pricing", cash: 6, hype: 8, vibe: 7, explain: "Customers get a simple way to follow the rule." },
+        { label: "Increase pop-up frequency", type: "Product", cash: 14, hype: -17, vibe: -8, explain: "Revenue rises for now, but the product feels more hostile." },
+        { label: "Pause enforcement for one weekend", type: "Policy", cash: -8, hype: 5, vibe: -2, explain: "It lowers complaints briefly without making the rule clearer." },
+        { label: "Publish a long legal FAQ", type: "Comms", cash: 0, hype: -6, vibe: -5, explain: "Accurate language does not always create understandable customer guidance." }
+      ]
+    },
+    {
+      title: "A popular show is delayed until next year.",
+      detail: "Fans want answers, and the company needs to avoid blaming the crew.",
+      choices: [
+        { label: "Announce the delay and share previews", type: "Comms", cash: -5, hype: 9, vibe: 9, explain: "Fans get something new, and the crew does not get blamed." },
+        { label: "Keep the release date until the last minute", type: "Scheduling", cash: 4, hype: -12, vibe: -11, explain: "It protects short-term buzz and creates a mess later." },
+        { label: "Cut two episodes to hit the date", type: "Production", cash: 10, hype: -9, vibe: -18, explain: "The calendar improves while the creative team and final product suffer." },
+        { label: "Announce three unrelated renewals", type: "Marketing", cash: -11, hype: 7, vibe: -3, explain: "The distraction buys attention but does not answer the core concern." }
+      ]
+    }
+  ],
+  Tesla: [
+    {
+      title: "A car update is showing lower range in cold weather.",
+      detail: "Drivers are worried, and service centers keep getting the same calls.",
+      choices: [
+        { label: "Explain the issue and update the range estimate", type: "Software", cash: -9, hype: 10, vibe: 7, explain: "Owners understand what happened, and service teams get fewer confused calls." },
+        { label: "Say drivers misunderstand winter range", type: "Comms", cash: 3, hype: -15, vibe: -5, explain: "It may be partly true, but it sounds dismissive." },
+        { label: "Offer free inspections to everyone", type: "Service", cash: -18, hype: 8, vibe: -3, explain: "It builds confidence but floods service centers with cars that may not need work." },
+        { label: "Ignore it until temperatures rise", type: "Operations", cash: 5, hype: -13, vibe: -6, explain: "The season will change, but trust may not recover as quickly." }
+      ]
+    },
+    {
+      title: "Busy travel routes have too many broken chargers.",
+      detail: "Drivers are finding full lots and chargers that are offline.",
+      choices: [
+        { label: "Send repair teams to the busiest routes", type: "Service", cash: -12, hype: 10, vibe: 9, explain: "The company fixes the places where drivers need help most." },
+        { label: "Recommend traveling at off-peak hours", type: "Comms", cash: 1, hype: -8, vibe: -2, explain: "The advice is practical for some drivers but sounds like the problem is theirs." },
+        { label: "Temporarily lower charging prices", type: "Pricing", cash: -14, hype: 7, vibe: -3, explain: "It rewards users but does not increase charger availability." },
+        { label: "Promote home charging accessories", type: "Sales", cash: 8, hype: -9, vibe: -6, explain: "It sells add-ons while holiday travelers still need public stations." }
+      ]
+    },
+    {
+      title: "The factory is not building cars fast enough.",
+      detail: "Investors want answers, but workers are already doing too much overtime.",
+      choices: [
+        { label: "Set a real target and fix factory bottlenecks", type: "Operations", cash: -12, hype: 6, vibe: 13, explain: "The factory gets real help instead of just more pressure." },
+        { label: "Require weekend shifts until targets are met", type: "Scheduling", cash: 10, hype: 4, vibe: -20, explain: "Output improves briefly while turnover risk climbs." },
+        { label: "Blame a supplier in the earnings call", type: "Comms", cash: 2, hype: -10, vibe: -7, explain: "It explains part of the miss but sounds like deflection." },
+        { label: "Cut prices to boost order volume", type: "Pricing", cash: -15, hype: 9, vibe: -5, explain: "Demand rises even though supply is the current problem." }
+      ]
+    }
+  ],
+  Target: [
+    {
+      title: "Weekend checkout lines are getting too long.",
+      detail: "Stores are busier than expected, and some shoppers are leaving.",
+      choices: [
+        { label: "Add more cashiers at busy times", type: "Scheduling", cash: -12, hype: 10, vibe: 14, explain: "Lines move faster and employees get real help." },
+        { label: "Ask cashiers to skip breaks during rushes", type: "Scheduling", cash: 9, hype: 2, vibe: -22, explain: "Lines shrink briefly while morale takes a serious hit." },
+        { label: "Push guests toward self-checkout only", type: "Operations", cash: 6, hype: -9, vibe: -8, explain: "Labor pressure drops, but guests with larger trips feel stranded." },
+        { label: "Post a statement about high demand", type: "Comms", cash: 1, hype: -7, vibe: -2, explain: "The explanation is true, but it does not fix the wait." }
+      ]
+    },
+    {
+      title: "Resellers are buying up a limited item.",
+      detail: "Real customers are missing out, and employees are getting complaints.",
+      choices: [
+        { label: "Run a fair second-chance raffle", type: "Inventory", cash: -9, hype: 15, vibe: 8, explain: "Real customers get another chance, and employees have a fair rule to explain." },
+        { label: "Celebrate the sellout publicly", type: "Marketing", cash: 11, hype: -9, vibe: -8, explain: "The sales number looks good while the guest experience looks unfair." },
+        { label: "Send all complaints to local stores", type: "Support", cash: 4, hype: -8, vibe: -16, explain: "Corporate workload drops by putting pressure on frontline teams." },
+        { label: "Restock without purchase limits", type: "Inventory", cash: -7, hype: 8, vibe: -5, explain: "More product helps, but resellers can repeat the same behavior." }
+      ]
+    },
+    {
+      title: "Pickup orders are missing good replacements.",
+      detail: "Customers expect substitutes, but employees do not have enough app info.",
+      choices: [
+        { label: "Show better substitute options in the app", type: "Product", cash: -8, hype: 8, vibe: 12, explain: "Employees get better info, and customers get fewer surprises." },
+        { label: "Tell guests substitutions are never guaranteed", type: "Policy", cash: 5, hype: -12, vibe: -4, explain: "It reduces promises by lowering the service expectation." },
+        { label: "Give every miss a discount code", type: "Customer Care", cash: -15, hype: 8, vibe: -6, explain: "Guests appreciate it, but the root cause remains." },
+        { label: "Ask pickers to call guests manually", type: "Operations", cash: -4, hype: 4, vibe: -15, explain: "Accuracy improves by adding a lot of work to each order." }
+      ]
+    }
+  ],
+  Chipotle: [
+    {
+      title: "Online orders are piling up at dinner.",
+      detail: "Pickup shelves are crowded, and in-store customers are waiting longer.",
+      choices: [
+        { label: "Slow online orders and add staff", type: "Operations", cash: -11, hype: 11, vibe: 16, explain: "The restaurant can handle online and in-person orders." },
+        { label: "Offer refunds on all delayed orders", type: "Customer Care", cash: -21, hype: 13, vibe: -4, explain: "Customers appreciate it, but the kitchen still has the same bottleneck." },
+        { label: "Pause all digital orders for the evening", type: "Product", cash: -13, hype: -8, vibe: 9, explain: "Staff get relief while digital customers lose access completely." },
+        { label: "Ask the line to work faster", type: "Internal", cash: 4, hype: -4, vibe: -18, explain: "The request does not change capacity, only pressure." }
+      ]
+    },
+    {
+      title: "Customers say portions are different at each store.",
+      detail: "People are posting bowl photos, and employees are arguing about scoop sizes.",
+      choices: [
+        { label: "Retrain staff and fix bad orders", type: "Quality", cash: -10, hype: 13, vibe: 8, explain: "Employees get clear rules, and customers get help when an order is wrong." },
+        { label: "Tell staff to use smaller scoops", type: "Margin", cash: 13, hype: -18, vibe: -15, explain: "Food cost improves by confirming the customer concern." },
+        { label: "Make a joking video response", type: "Marketing", cash: -5, hype: 11, vibe: -7, explain: "The brand joins the conversation but employees may become the punchline." },
+        { label: "Ignore the trend for a week", type: "Comms", cash: 3, hype: -14, vibe: -1, explain: "The trend may fade, but the trust issue remains unaddressed." }
+      ]
+    },
+    {
+      title: "A produce supplier fails a quality check.",
+      detail: "No customers are sick, but stores need replacement ingredients fast.",
+      choices: [
+        { label: "Switch suppliers and warn stores", type: "Supply Chain", cash: -12, hype: 8, vibe: 10, explain: "The company protects food quality and tells stores what to expect." },
+        { label: "Keep using the supplier during review", type: "Supply Chain", cash: 8, hype: -14, vibe: -8, explain: "Inventory stays full while risk and employee worry rise." },
+        { label: "Drop affected toppings nationwide", type: "Menu", cash: -10, hype: -7, vibe: 5, explain: "It is safe but broader than necessary." },
+        { label: "Say nothing unless customers ask", type: "Comms", cash: 3, hype: -9, vibe: -9, explain: "Stores can keep moving, but employees lack clear answers." }
+      ]
+    }
+  ],
+  Apple: [
+    {
+      title: "A phone update is draining batteries.",
+      detail: "Customers are posting screenshots, and support needs a clear answer.",
+      choices: [
+        { label: "Release a fix and check batteries", type: "Software", cash: -13, hype: 15, vibe: 9, explain: "Customers get a real fix and a way to check their phones." },
+        { label: "Tell support to close tickets faster", type: "Support", cash: 4, hype: 1, vibe: -18, explain: "The queue moves by making the job harder and less helpful." },
+        { label: "Promote a discounted charger bundle", type: "Sales", cash: 12, hype: -13, vibe: -6, explain: "It creates revenue while making the issue feel monetized." },
+        { label: "Wait for the next scheduled update", type: "Software", cash: 5, hype: -16, vibe: -5, explain: "The calendar stays tidy while customers keep struggling." }
+      ]
+    },
+    {
+      title: "A popular laptop is shipping late.",
+      detail: "Business customers need real dates so they can plan.",
+      choices: [
+        { label: "Give real ship dates and upgrade urgent orders", type: "Logistics", cash: -11, hype: 9, vibe: 10, explain: "Customers can plan, and support has clear details." },
+        { label: "Keep accepting orders with vague estimates", type: "Sales", cash: 13, hype: -14, vibe: -8, explain: "The pipeline grows while frustration compounds." },
+        { label: "Shift all units to retail stores first", type: "Channel", cash: 6, hype: -7, vibe: -6, explain: "Retail looks better while business customers feel deprioritized." },
+        { label: "Offer accessories as compensation", type: "Customer Care", cash: -8, hype: 5, vibe: 2, explain: "It softens the delay but does not solve planning uncertainty." }
+      ]
+    },
+    {
+      title: "A new personalization feature feels unclear.",
+      detail: "The feature is optional, but the settings page does not explain it well.",
+      choices: [
+        { label: "Make privacy settings clearer", type: "Privacy", cash: -6, hype: 10, vibe: 8, explain: "Customers can understand the feature before they turn it on." },
+        { label: "Keep the feature buried in settings", type: "Product", cash: 7, hype: -15, vibe: -5, explain: "Adoption stays higher while trust takes the hit." },
+        { label: "Turn the feature off for everyone", type: "Privacy", cash: -10, hype: -4, vibe: 6, explain: "It removes concern but sacrifices a feature some customers like." },
+        { label: "Ask legal to write the explanation", type: "Legal", cash: -2, hype: -6, vibe: -4, explain: "The wording may be safe, but it probably will not be clear." }
+      ]
+    }
+  ],
+  Starbucks: [
+    {
+      title: "Mobile pickup is messy during morning rush.",
+      detail: "Customers cannot find drinks, and baristas are remaking missing orders.",
+      choices: [
+        { label: "Sort pickup orders by time", type: "Operations", cash: -8, hype: 8, vibe: 12, explain: "Customers find drinks faster, and baristas remake fewer orders." },
+        { label: "Ask baristas to call every name louder", type: "Store Policy", cash: 2, hype: -4, vibe: -11, explain: "The store gets noisier and the root sorting issue stays." },
+        { label: "Turn off mobile ordering in busy stores", type: "Product", cash: -13, hype: -8, vibe: 8, explain: "It relieves teams while removing a major customer convenience." },
+        { label: "Send apology stars to all mobile users", type: "Loyalty", cash: -14, hype: 9, vibe: -3, explain: "The make-good is generous, but the shelf still fails tomorrow." }
+      ]
+    },
+    {
+      title: "A seasonal drink ingredient runs out early.",
+      detail: "Ads are still running, but some stores cannot make the drink.",
+      choices: [
+        { label: "Advertise only drinks stores can make", type: "Marketing", cash: -5, hype: 6, vibe: 9, explain: "Stores stop promising drinks they do not have." },
+        { label: "Keep national ads running unchanged", type: "Marketing", cash: 4, hype: -12, vibe: -8, explain: "The brand looks consistent while stores face disappointed customers." },
+        { label: "Offer free upgrades on substitutes", type: "Customer Care", cash: -15, hype: 9, vibe: -2, explain: "Customers get value, but stores still need better forecasts." },
+        { label: "Blame unusual demand", type: "Comms", cash: 2, hype: -9, vibe: -5, explain: "It sounds reasonable but does not help employees handle the gap." }
+      ]
+    },
+    {
+      title: "Employees are getting schedules too late.",
+      detail: "Some stores post shifts with little warning, causing callouts and frustration.",
+      choices: [
+        { label: "Post schedules earlier and help managers", type: "People", cash: -9, hype: 5, vibe: 15, explain: "Employees can plan ahead, and managers get support." },
+        { label: "Offer a small bonus for last-minute shifts", type: "People", cash: -7, hype: 3, vibe: 4, explain: "It helps emergencies but does not fix planning." },
+        { label: "Tell stores to solve it locally", type: "Governance", cash: 2, hype: -6, vibe: -13, explain: "Local flexibility becomes inconsistent support." },
+        { label: "Reduce hours in stores with callouts", type: "Operations", cash: 7, hype: -9, vibe: -11, explain: "Costs fall while teams feel punished for a scheduling problem." }
+      ]
+    }
+  ],
+  Nike: [
+    {
+      title: "A sneaker launch is delayed at the port.",
+      detail: "Stores need new dates, and collectors are already spreading rumors.",
+      choices: [
+        { label: "Share new launch dates by region", type: "Logistics", cash: -6, hype: 9, vibe: 8, explain: "Customers and stores get dates they can trust." },
+        { label: "Keep the original date online", type: "Marketing", cash: 5, hype: -12, vibe: -7, explain: "The launch page stays exciting until orders miss the promise." },
+        { label: "Move all stock to the largest markets", type: "Channel", cash: 8, hype: -7, vibe: -5, explain: "Big markets look better while others feel ignored." },
+        { label: "Offer early access to loyalty members only", type: "Loyalty", cash: 7, hype: 4, vibe: -8, explain: "It rewards top fans but narrows access during an already limited launch." }
+      ]
+    },
+    {
+      title: "A supplier factory has an overtime problem.",
+      detail: "The products are on time, but the factory needs to fix worker conditions.",
+      choices: [
+        { label: "Help the factory fix the overtime problem", type: "Supply Chain", cash: -13, hype: 8, vibe: 12, explain: "The company protects workers, even if the schedule changes." },
+        { label: "Continue production while investigating", type: "Supply Chain", cash: 9, hype: -14, vibe: -10, explain: "The shipment stays on track while accountability looks weak." },
+        { label: "Drop the supplier immediately", type: "Sourcing", cash: -17, hype: 6, vibe: -3, explain: "It sounds decisive but may leave workers and inventory in limbo." },
+        { label: "Release a values statement", type: "Comms", cash: -2, hype: -5, vibe: -6, explain: "The message is not enough without operational action." }
+      ]
+    },
+    {
+      title: "A fitness app update lost workout data.",
+      detail: "Runners are missing progress history, and support needs a fix.",
+      choices: [
+        { label: "Undo the update and restore the data", type: "Product", cash: -10, hype: 11, vibe: 8, explain: "Users get their workout history back." },
+        { label: "Tell users to reconnect devices manually", type: "Support", cash: 2, hype: -13, vibe: -8, explain: "Some users recover, but the burden lands on them." },
+        { label: "Offer a badge for affected users", type: "Community", cash: -3, hype: 5, vibe: -3, explain: "The gesture is cute, but lost data is not cute." },
+        { label: "Wait for the next weekly release", type: "Product", cash: 4, hype: -12, vibe: -5, explain: "The roadmap stays clean while workouts keep failing." }
+      ]
+    }
+  ],
+  "Delta Airlines": [
+    {
+      title: "Bad weather strands passengers at a major airport.",
+      detail: "Hotels are filling up, and gate agents need clear options.",
+      choices: [
+        { label: "Open help desks and give hotel vouchers first", type: "Operations", cash: -14, hype: 9, vibe: 12, explain: "Passengers get clear help, and airport teams know what to do." },
+        { label: "Tell passengers to use the app only", type: "Support", cash: 3, hype: -12, vibe: -10, explain: "It reduces desk traffic by frustrating people who need human help." },
+        { label: "Cancel more flights preemptively", type: "Scheduling", cash: -10, hype: -7, vibe: 7, explain: "It stabilizes crews but expands disruption." },
+        { label: "Post weather maps on social media", type: "Comms", cash: -2, hype: -3, vibe: -2, explain: "The maps explain the storm, not the passenger plan." }
+      ]
+    },
+    {
+      title: "A baggage system breaks down.",
+      detail: "Flights are leaving, but passengers are arriving without their bags.",
+      choices: [
+        { label: "Track bags and deliver them for free", type: "Customer Care", cash: -13, hype: 10, vibe: 8, explain: "Customers get updates before they have to chase the airline." },
+        { label: "Wait for passengers to file claims", type: "Support", cash: 4, hype: -13, vibe: -8, explain: "Costs stay contained while customers do the work." },
+        { label: "Hold flights until bags are loaded", type: "Operations", cash: -15, hype: -5, vibe: 4, explain: "Some bags arrive with passengers, but the delay spreads across the network." },
+        { label: "Offer miles instead of delivery", type: "Loyalty", cash: -6, hype: 5, vibe: -3, explain: "Miles help later, but people need their bags now." }
+      ]
+    },
+    {
+      title: "A crew scheduling mistake cancels morning flights.",
+      detail: "The airline caused the problem, and passengers want fair compensation.",
+      choices: [
+        { label: "Admit the mistake and offer the same refund rules", type: "Operations", cash: -12, hype: 8, vibe: 10, explain: "Passengers get a fair answer, and agents do not have to negotiate every case." },
+        { label: "Call it an operational constraint", type: "Comms", cash: 2, hype: -12, vibe: -7, explain: "The phrase is accurate but sounds evasive." },
+        { label: "Ask crews to extend duty time", type: "Scheduling", cash: 6, hype: 1, vibe: -18, explain: "The fix risks fatigue and resentment." },
+        { label: "Move passengers to partner airlines only", type: "Partner Ops", cash: -8, hype: 4, vibe: -5, explain: "Some passengers get moving, but capacity may be uneven." }
+      ]
+    }
+  ]
+};
+
+const commonCrises = [
   {
-    name: "Wendy's",
-    mark: "W",
-    accent: "#ef476f",
-    crises: [
-      {
-        title: "A rival burger chain is mocking your square patties.",
-        detail: "The internet is waiting to see if your brand can clap back without exhausting the social team.",
-        choices: [
-          { label: "Roast them back online", type: "PR Stunt", cash: 0, hype: 18, vibe: -13, explain: "Great attention, but the social team takes the hit." },
-          { label: "Launch a buy-one-get-one deal", type: "Band-Aid", cash: -16, hype: 24, vibe: 0, explain: "Fast hype, expensive fix." },
-          { label: "Ignore the campaign", type: "Avoidance", cash: 4, hype: -18, vibe: 2, explain: "Cheap in the moment, costly for brand trust." },
-          { label: "Start a Square Is Fair charity drive", type: "Golden Choice", cash: -9, hype: 16, vibe: 13, golden: true, explain: "Turns the joke into goodwill and gives staff a positive story to rally around." }
-        ]
-      },
-      {
-        title: "The Frosty machine rumor is trending again.",
-        detail: "Customers are posting sad drive-thru videos, and your store teams are tired of explaining the same thing.",
-        choices: [
-          { label: "Offer free fries as a distraction", type: "Band-Aid", cash: -14, hype: 10, vibe: -3, explain: "Some goodwill, but it dodges the real issue." },
-          { label: "Tell managers to deny everything", type: "Employee Squeeze", cash: 4, hype: -10, vibe: -14, explain: "Cheap, but it puts staff in the line of fire." },
-          { label: "Post a dramatic mascot apology", type: "PR Stunt", cash: -8, hype: 14, vibe: -8, explain: "Memorable, but shallow without a fix." },
-          { label: "Publish a repair tracker and coupons", type: "Golden Choice", cash: -10, hype: 15, vibe: 10, golden: true, explain: "Transparent, useful, and easier for staff to defend." }
-        ]
-      }
+    title: "A supplier misses an important delivery.",
+    detail: "Locations can stay open, but some shelves may be empty soon.",
+    choices: [
+      { label: "Focus on key items and explain substitutes", type: "Supply Chain", cash: -8, hype: 7, vibe: 9, explain: "Teams protect the most important products and get clear language." },
+      { label: "Keep selling the full menu or catalog", type: "Sales", cash: 6, hype: -11, vibe: -8, explain: "Orders keep coming in even when locations cannot fulfill them cleanly." },
+      { label: "Discount whatever inventory is left", type: "Pricing", cash: -5, hype: 6, vibe: -4, explain: "The sale moves product but does not solve availability." },
+      { label: "Wait for the supplier to catch up", type: "Operations", cash: 3, hype: -9, vibe: -6, explain: "It avoids disruption internally while customers experience the disruption externally." }
     ]
   },
   {
-    name: "Netflix",
-    mark: "N",
-    accent: "#e50914",
-    crises: [
-      {
-        title: "A highly anticipated finale leaked online a week early.",
-        detail: "Spoilers are spreading fast, fans are angry, and your support queue is packed.",
-        choices: [
-          { label: "Sue the leakers immediately", type: "Band-Aid", cash: -15, hype: -9, vibe: -4, explain: "Legally satisfying, publicly cold." },
-          { label: "Force staff to release it today", type: "Employee Squeeze", cash: 8, hype: 8, vibe: -24, explain: "Protects the moment, burns the team." },
-          { label: "Cancel the show", type: "Panic Move", cash: 18, hype: -27, vibe: -10, explain: "Saves budget while wrecking trust." },
-          { label: "Host an official global watch party", type: "Golden Choice", cash: -12, hype: 26, vibe: 10, golden: true, explain: "Reclaims the moment and lets teams plan the response." }
-        ]
-      },
-      {
-        title: "Everyone hates the new password-sharing pop-up.",
-        detail: "Memes are everywhere, and customers say the policy feels confusing instead of fair.",
-        choices: [
-          { label: "Double down with more pop-ups", type: "Employee Squeeze", cash: 16, hype: -20, vibe: -7, explain: "Revenue rises while goodwill falls." },
-          { label: "Hire a celebrity to explain it", type: "PR Stunt", cash: -16, hype: 11, vibe: 0, explain: "Loud, but not necessarily clearer." },
-          { label: "Hide the pop-up for one day", type: "Band-Aid", cash: -6, hype: 7, vibe: -3, explain: "Temporary relief with no policy fix." },
-          { label: "Add a low-cost family add-on plan", type: "Golden Choice", cash: -7, hype: 17, vibe: 7, golden: true, explain: "Gives customers a fair path and support teams a clear answer." }
-        ]
-      }
+    title: "A price change leaks early.",
+    detail: "Customers are reacting before the company has explained it.",
+    choices: [
+      { label: "Explain the price change clearly", type: "Pricing", cash: 7, hype: 7, vibe: 6, explain: "Customers still may not like it, but at least they understand it." },
+      { label: "Deny the leak until launch day", type: "Comms", cash: 2, hype: -14, vibe: -7, explain: "The surprise becomes worse because customers feel misled." },
+      { label: "Cancel the change completely", type: "Finance", cash: -13, hype: 10, vibe: 2, explain: "Customers cheer, but the business need remains unsolved." },
+      { label: "Offer a one-week promo code", type: "Promotion", cash: -8, hype: 5, vibe: -2, explain: "The discount softens the moment without explaining the long-term value." }
     ]
   },
   {
-    name: "Tesla",
-    mark: "T",
-    accent: "#118ab2",
-    crises: [
-      {
-        title: "A software bug is making cars honk at 2 a.m.",
-        detail: "Owners are furious, neighbors are exhausted, and tech reviewers are already recording reaction videos.",
-        choices: [
-          { label: "Blame the car owners", type: "Panic Move", cash: 9, hype: -25, vibe: 0, explain: "Cheap, but customers feel insulted." },
-          { label: "Make engineers patch it overnight", type: "Employee Squeeze", cash: 0, hype: 8, vibe: -24, explain: "Fast fix, rough on the team." },
-          { label: "Mail everyone free earplugs", type: "PR Stunt", cash: -14, hype: -8, vibe: 0, explain: "Funny, but not a serious safety response." },
-          { label: "Ship an update and apology", type: "Golden Choice", cash: -10, hype: 15, vibe: 2, golden: true, explain: "Owns the issue and solves it directly." }
-        ]
-      },
-      {
-        title: "A livestream product demo froze on the loading screen.",
-        detail: "The chat is laughing, investors are watching, and the launch team needs a steady decision.",
-        choices: [
-          { label: "Restart and pretend it was planned", type: "Band-Aid", cash: 0, hype: -9, vibe: -4, explain: "Small recovery, but awkward." },
-          { label: "Promise five new features", type: "PR Stunt", cash: -4, hype: 18, vibe: -18, explain: "Exciting, but creates pressure the team did not ask for." },
-          { label: "Cancel Q&A and leave", type: "Panic Move", cash: 4, hype: -18, vibe: 2, explain: "Stops the bleeding, but looks evasive." },
-          { label: "Show the fix live and credit engineers", type: "Golden Choice", cash: -8, hype: 16, vibe: 12, golden: true, explain: "Transparent and team-positive." }
-        ]
-      }
+    title: "A new app update causes support complaints.",
+    detail: "Only some users are affected, but the complaints are spreading.",
+    choices: [
+      { label: "Undo the update and share a fix plan", type: "Product", cash: -9, hype: 9, vibe: 8, explain: "Users see action quickly, and support has a real timeline." },
+      { label: "Tell users to reinstall the app", type: "Support", cash: 2, hype: -12, vibe: -8, explain: "A few users recover, but most feel blamed for the bug." },
+      { label: "Keep the update live for more data", type: "Product", cash: 4, hype: -13, vibe: -6, explain: "The team learns more while customers keep hitting the issue." },
+      { label: "Send a cheerful apology notification", type: "Comms", cash: -3, hype: 4, vibe: -3, explain: "The tone is friendly, but the problem is still in the product." }
     ]
   },
   {
-    name: "Target",
-    mark: "O",
-    accent: "#d90429",
-    crises: [
-      {
-        title: "A viral video says every checkout line is too long.",
-        detail: "The clip is spreading during peak shopping hours, and store teams are already stretched thin.",
-        choices: [
-          { label: "Open a flashy express-lane contest", type: "PR Stunt", cash: -12, hype: 14, vibe: -9, explain: "Fun for customers, messier for staff." },
-          { label: "Ask employees to skip breaks", type: "Employee Squeeze", cash: 10, hype: 3, vibe: -25, explain: "Short-term throughput, long-term burnout." },
-          { label: "Say shopping is a journey", type: "Avoidance", cash: 3, hype: -17, vibe: 0, explain: "Sounds polished, solves nothing." },
-          { label: "Staff peak hours and reward teams", type: "Golden Choice", cash: -12, hype: 12, vibe: 16, golden: true, explain: "Improves service without treating employees like spare parts." }
-        ]
-      },
-      {
-        title: "A limited edition drop sold out in four minutes.",
-        detail: "Fans are blaming bots, store employees are getting yelled at, and resale prices look ridiculous.",
-        choices: [
-          { label: "Celebrate the sellout online", type: "PR Stunt", cash: 12, hype: -8, vibe: -8, explain: "Great for revenue, bad for frustrated customers." },
-          { label: "Tell stores to handle complaints locally", type: "Employee Squeeze", cash: 4, hype: -10, vibe: -18, explain: "Pushes the problem onto staff." },
-          { label: "Quietly restock without limits", type: "Band-Aid", cash: -8, hype: 10, vibe: -6, explain: "Helps a little, but bots can win again." },
-          { label: "Run a verified second-chance raffle", type: "Golden Choice", cash: -9, hype: 16, vibe: 9, golden: true, explain: "Fairer for fans and clearer for store teams." }
-        ]
-      }
+    title: "Employees are burning out.",
+    detail: "Demand is high, and more workers are calling out.",
+    choices: [
+      { label: "Add extra help and protect breaks", type: "People", cash: -11, hype: 5, vibe: 16, explain: "The company spends money so employees can keep up." },
+      { label: "Ask managers to motivate harder", type: "Internal", cash: 5, hype: 2, vibe: -17, explain: "The message adds pressure without adding capacity." },
+      { label: "Reduce service hours across the board", type: "Operations", cash: 4, hype: -10, vibe: 7, explain: "Teams get relief, but customers lose access even where staffing is fine." },
+      { label: "Offer a thank-you post on social media", type: "Comms", cash: -1, hype: 4, vibe: -5, explain: "Recognition helps only a little when the schedule is still overloaded." }
     ]
   },
   {
-    name: "Chipotle",
-    mark: "C",
-    accent: "#9b5a2e",
-    crises: [
-      {
-        title: "A sudden surge in digital orders is causing major delays.",
-        detail: "Customers are angry, pickup shelves are overflowing, and staff is stressed.",
-        choices: [
-          { label: "Offer full refunds and discounts", type: "Band-Aid", cash: -22, hype: 16, vibe: -4, explain: "Generous, but expensive and still chaotic." },
-          { label: "Apologize publicly and wait it out", type: "Avoidance", cash: 2, hype: -12, vibe: -6, explain: "Polite, but too passive." },
-          { label: "Pause all incoming digital orders", type: "Panic Move", cash: -12, hype: -6, vibe: 10, explain: "Protects staff while disappointing customers." },
-          { label: "Throttle orders and send extra staff", type: "Golden Choice", cash: -11, hype: 12, vibe: 17, golden: true, explain: "Balances demand, customer expectations, and staff capacity." }
-        ]
-      },
-      {
-        title: "A TikTok claims portions are shrinking.",
-        detail: "Every bowl is being filmed from above, and employees are being asked to defend scoop sizes.",
-        choices: [
-          { label: "Post a joking scoop tutorial", type: "PR Stunt", cash: -6, hype: 12, vibe: -8, explain: "Funny, but it can make employees the target." },
-          { label: "Tell staff to be stricter", type: "Employee Squeeze", cash: 12, hype: -18, vibe: -15, explain: "Protects margins and hurts everyone else." },
-          { label: "Ignore it until the trend fades", type: "Avoidance", cash: 3, hype: -15, vibe: 0, explain: "Low effort, low trust." },
-          { label: "Publish standards and comp bad orders", type: "Golden Choice", cash: -10, hype: 14, vibe: 8, golden: true, explain: "Makes the policy visible and backs up customers without blaming staff." }
-        ]
-      }
+    title: "A small batch of products has a quality problem.",
+    detail: "The issue is limited, but customers need to trust the fix.",
+    choices: [
+      { label: "Pull bad batches and explain replacements", type: "Quality", cash: -12, hype: 8, vibe: 10, explain: "Teams get a clear fix without removing too much product." },
+      { label: "Handle complaints one by one", type: "Support", cash: -5, hype: -5, vibe: -11, explain: "Each case can be solved, but support becomes the whole strategy." },
+      { label: "Quietly discount the affected batch", type: "Pricing", cash: 5, hype: -14, vibe: -6, explain: "The product moves while the trust problem gets worse." },
+      { label: "Remove the entire product line", type: "Operations", cash: -18, hype: -4, vibe: 4, explain: "It is decisive but much broader than the defect." }
     ]
   },
   {
-    name: "Apple",
-    mark: "A",
-    accent: "#4b5563",
-    crises: [
-      {
-        title: "A new phone battery is draining before lunch.",
-        detail: "Customers are carrying chargers everywhere, and reviewers are comparing screenshots.",
-        choices: [
-          { label: "Call it a mindfulness feature", type: "Panic Move", cash: 5, hype: -23, vibe: -4, explain: "Memorable for the wrong reason." },
-          { label: "Sell a limited edition power bank", type: "PR Stunt", cash: 16, hype: -12, vibe: -6, explain: "Earns cash while annoying customers." },
-          { label: "Tell support to move faster", type: "Employee Squeeze", cash: 4, hype: 2, vibe: -20, explain: "More pressure, same root problem." },
-          { label: "Release a fix and free battery checks", type: "Golden Choice", cash: -14, hype: 17, vibe: 9, golden: true, explain: "Costs money upfront but restores trust." }
-        ]
-      }
+    title: "A partner ad campaign upsets customers.",
+    detail: "The partner wants to keep it live, but customers think it was a bad choice.",
+    choices: [
+      { label: "Pause the ads and review them", type: "Brand", cash: -7, hype: 8, vibe: 7, explain: "The company responds without blaming employees." },
+      { label: "Keep the campaign live unchanged", type: "Marketing", cash: 6, hype: -13, vibe: -5, explain: "The media buy stays efficient while the criticism grows." },
+      { label: "End the partnership immediately", type: "Legal", cash: -16, hype: 5, vibe: -2, explain: "It sounds decisive but may be expensive and premature." },
+      { label: "Move the campaign to quieter channels", type: "Marketing", cash: -4, hype: -5, vibe: -4, explain: "The problem becomes less visible without being addressed." }
+    ]
+  },
+  {
+    title: "A new policy is confusing loyal customers.",
+    detail: "The rule might make sense, but the explanation is too hard to follow.",
+    choices: [
+      { label: "Explain the policy with examples", type: "Policy", cash: -7, hype: 8, vibe: 8, explain: "Customers get time to adjust, and employees get clearer answers." },
+      { label: "Ask support to explain it case by case", type: "Support", cash: 1, hype: -6, vibe: -13, explain: "Support becomes the documentation." },
+      { label: "Drop the policy entirely", type: "Policy", cash: -11, hype: 7, vibe: 3, explain: "Complaints fall, but the original business problem returns." },
+      { label: "Hide the policy in longer terms", type: "Legal", cash: 5, hype: -14, vibe: -5, explain: "The policy becomes less visible, not more understandable." }
     ]
   }
 ];
 
+brands.forEach((brand) => {
+  brand.crises = [...(realisticBrandCrises[brand.name] || []), ...commonCrises].slice(0, 10);
+});
+
 const perks = [
-  { name: "Teflon PR", cost: 18, desc: "Hype losses are softened by 15%.", apply: "hypeShield" },
+  { name: "Teflon PR", cost: 18, desc: "Gain +3 Hype each round. Hype losses are softened by 15%.", apply: "hypeShield" },
   { name: "Hustle Culture", cost: 12, desc: "Earn +7 Cash each round, but lose 5 Staff Vibe.", apply: "hustle" },
-  { name: "Cult Following", cost: 16, desc: "Recover +5 Hype at the start of each round.", apply: "hypeRegen" },
-  { name: "Pizza Friday", cost: 14, desc: "Staff Vibe losses are softened by 25%.", apply: "vibeShield" }
+  { name: "Cult Following", cost: 16, desc: "Recover +5 Hype each round.", apply: "hypeRegen" },
+  { name: "Pizza Friday", cost: 14, desc: "Gain +3 Staff Vibe each round. Staff Vibe losses are softened by 25%.", apply: "vibeShield" }
 ];
 
 const app = document.querySelector("#app");
@@ -185,7 +409,13 @@ function scenarioFor(round = state.round) {
 }
 
 function companyHealth(player = state.player) {
-  return player.cash + player.hype + player.vibe;
+  return clamp((player.cash + player.hype + player.vibe) / 3);
+}
+
+function roundsRemaining() {
+  if (state.phase === "finished") return 0;
+  const currentRoundStillOpen = state.phase === "choice" || state.phase === "perk";
+  return Math.max(0, state.maxRounds - state.round + (currentRoundStillOpen ? 1 : 0));
 }
 
 function startGame(type = "solo", brandIndex = 0, name = "CEO") {
@@ -204,6 +434,7 @@ function startGame(type = "solo", brandIndex = 0, name = "CEO") {
       hype: 75,
       vibe: 75,
       perk: null,
+      perkStartRound: null,
       fired: false,
       lastChoice: null
     },
@@ -216,25 +447,59 @@ function startGame(type = "solo", brandIndex = 0, name = "CEO") {
 function applyPerRoundEffects() {
   const player = state.player;
   if (player.fired) return;
-  if (player.perk?.apply === "hustle") {
-    player.cash = clamp(player.cash + 7);
-    player.vibe = clamp(player.vibe - 5);
-  }
-  if (player.perk?.apply === "hypeRegen") player.hype = clamp(player.hype + 5);
   checkFired();
+}
+
+function isPerkActive(player = state.player) {
+  return !!player?.perk && (!player.perkStartRound || state.round >= player.perkStartRound);
 }
 
 function applyChoice(choice) {
   const player = state.player;
   let { cash, hype, vibe } = choice;
-  if (hype < 0 && player.perk?.apply === "hypeShield") hype = Math.ceil(hype * 0.85);
-  if (vibe < 0 && player.perk?.apply === "vibeShield") vibe = Math.ceil(vibe * 0.75);
+  const rawImpact = { cash, hype, vibe };
+  const perkEffects = [];
+  if (isPerkActive(player)) {
+    ({ cash, hype, vibe } = applyActivePerkImpact({ cash, hype, vibe }, perkEffects, player.perk));
+  }
 
   player.cash = clamp(player.cash + cash);
   player.hype = clamp(player.hype + hype);
   player.vibe = clamp(player.vibe + vibe);
-  player.lastChoice = { ...choice, cash, hype, vibe };
+  player.lastChoice = { ...choice, cash, hype, vibe, rawImpact, perkEffects };
   checkFired();
+}
+
+function trackPerkEffect(perkEffects, label, before, after) {
+  if (before !== after) perkEffects.push({ label, before, after });
+}
+
+function applyActivePerkImpact(impact, perkEffects, perk) {
+  let { cash, hype, vibe } = impact;
+  if (perk.apply === "hypeShield") {
+    const before = hype;
+    hype = hype < 0 ? Math.ceil(hype * 0.85) + 3 : hype + 3;
+    trackPerkEffect(perkEffects, "Hype", before, hype);
+  }
+  if (perk.apply === "hustle") {
+    const cashBefore = cash;
+    const vibeBefore = vibe;
+    cash += 7;
+    vibe -= 5;
+    trackPerkEffect(perkEffects, "Cash", cashBefore, cash);
+    trackPerkEffect(perkEffects, "Staff Vibe", vibeBefore, vibe);
+  }
+  if (perk.apply === "hypeRegen") {
+    const before = hype;
+    hype += 5;
+    trackPerkEffect(perkEffects, "Hype", before, hype);
+  }
+  if (perk.apply === "vibeShield") {
+    const before = vibe;
+    vibe = vibe < 0 ? Math.ceil(vibe * 0.75) + 3 : vibe + 3;
+    trackPerkEffect(perkEffects, "Staff Vibe", before, vibe);
+  }
+  return { cash, hype, vibe };
 }
 
 function checkFired() {
@@ -258,18 +523,13 @@ function resolveRound() {
     round: state.round,
     title: scenario.title,
     label: choice.label,
-    golden: !!choice.golden,
     cash: state.player.lastChoice.cash,
     hype: state.player.lastChoice.hype,
     vibe: state.player.lastChoice.vibe,
     explain: choice.explain
   });
 
-  state.ticker.unshift(
-    choice.golden
-      ? `${state.player.brand.name} made the Golden Choice: ${choice.label}.`
-      : `${state.player.brand.name} chose ${choice.label}. The fallout is on the board report.`
-  );
+  state.ticker.unshift(choiceHeadline(choice, state.player.lastChoice));
   state.phase = state.player.fired ? "finished" : "fallout";
   state.selected = null;
   render();
@@ -294,7 +554,8 @@ function buyPerk(index) {
   if (state.phase !== "perk" || state.player.perk || state.player.cash < perk.cost) return;
   state.player.cash = clamp(state.player.cash - perk.cost);
   state.player.perk = perk;
-  state.ticker.unshift(`${state.player.brand.name} purchased ${perk.name}.`);
+  state.player.perkStartRound = state.round + 1;
+  state.ticker.unshift(`${state.player.brand.name} purchased ${perk.name}. It starts in Round ${state.player.perkStartRound}.`);
   state.phase = "choice";
   render();
 }
@@ -310,13 +571,75 @@ function signed(value) {
   return value > 0 ? `+${value}` : `${value}`;
 }
 
+function impactPhrase(label, value) {
+  if (value > 0) return `${label} up ${value}`;
+  if (value < 0) return `${label} down ${Math.abs(value)}`;
+  return `${label} unchanged`;
+}
+
+function choiceHeadline(choice, impact) {
+  return `${state.player.brand.name}: ${choice.label}. ${[
+    impactPhrase("Cash", impact.cash),
+    impactPhrase("Hype", impact.hype),
+    impactPhrase("Staff Vibe", impact.vibe)
+  ].join(", ")}.`;
+}
+
+function perkDescription(player = state.player) {
+  if (!player.perk) return "Round 3 unlocks one permanent upgrade.";
+  if (!isPerkActive(player)) return `Starts Round ${player.perkStartRound}. ${player.perk.desc}`;
+  return player.perk.desc;
+}
+
 function grade() {
   const score = companyHealth();
   if (state.player.fired) return "Fired";
-  if (score >= 250) return "Boss Mode";
-  if (score >= 215) return "Board Favorite";
-  if (score >= 175) return "Stable CEO";
+  if (score >= 85) return "Boss Mode";
+  if (score >= 75) return "Board Favorite";
+  if (score >= 60) return "Stable CEO";
   return "Barely Survived";
+}
+
+function finalAward() {
+  const score = companyHealth();
+  if (state.player.fired) {
+    return {
+      badge: "Boardroom Exit Speedrun",
+      tier: "Performance Class: Fired",
+      percentile: "Top 90% of chaos makers",
+      copy: "Bold choices. Finance is quietly hiding the company card."
+    };
+  }
+  if (score >= 85) {
+    return {
+      badge: "Brand Legend",
+      tier: "Performance Class: Elite CEO",
+      percentile: "Top 3% of participants",
+      copy: "The board is clapping, the staff is breathing, and the brand still has a pulse."
+    };
+  }
+  if (score >= 75) {
+    return {
+      badge: "Board Favorite",
+      tier: "Performance Class: Very Solid",
+      percentile: "Top 12% of participants",
+      copy: "Clean run. Not perfect, but definitely getting invited back to the meeting."
+    };
+  }
+  if (score >= 60) {
+    return {
+      badge: "Crisis Juggler",
+      tier: "Performance Class: Survived",
+      percentile: "Top 38% of participants",
+      copy: "A little messy, but you kept the company standing. I know someone like that."
+    };
+  }
+  return {
+    badge: "Big Spender Energy",
+    tier: "Performance Class: Risky",
+    percentile: "Top 72% of participants",
+    copy: "You made it to the end, but the accounting team needs a quiet room."
+  };
 }
 
 function startScreen() {
@@ -374,11 +697,10 @@ function appShell(content) {
       <header class="topbar">
         <div class="brandmark">
           <button class="plain-link" onclick="restart()">Boss Mode.</button>
-          <span class="round-pill">Round ${state.round} / ${state.maxRounds}</span>
         </div>
         <div class="company-pill">
           <span>CEO of</span>
-          <b style="color:${player.brand.accent}">${player.mark}</b>
+          <b style="color:${player.brand.accent}">${player.brand.mark}</b>
           <strong>${player.brand.name}</strong>
         </div>
       </header>
@@ -390,6 +712,7 @@ function appShell(content) {
 
 function gameView() {
   const player = state.player;
+  const perkPulse = state.phase === "fallout" && player.lastChoice?.perkEffects?.length;
   return appShell(`
     <section class="game-grid">
       <aside class="panel health-card">
@@ -403,22 +726,19 @@ function gameView() {
       </section>
       <aside class="side-stack">
         <section class="panel score-card">
-          <div class="eyebrow">Run Status</div>
+          <div class="eyebrow">Score</div>
           <div class="big-score">${companyHealth()}</div>
-          <p>Total company health</p>
-          <div class="status-grid">
-            <span>${state.history.filter((item) => item.golden).length} Golden</span>
-            <span>${state.maxRounds - state.round + 1} Left</span>
-          </div>
+          <p>Company health out of 100</p>
         </section>
-        <section class="panel perk-card">
+        <section class="panel perk-card ${perkPulse ? "perk-pulse" : ""}">
           <div class="eyebrow">Active Perk</div>
-          <strong>${player.perk ? player.perk.name : "None yet"}</strong>
-          <p>${player.perk ? player.perk.desc : "Round 3 unlocks one permanent upgrade."}</p>
+          <strong>${player.perk ? player.perk.name : "None"}</strong>
+          <p>${perkDescription(player)}</p>
         </section>
-        <section class="panel history-card">
-          <div class="eyebrow">Decision Log</div>
-          ${historyList()}
+        <section class="panel round-card">
+          <div class="eyebrow">Current Round</div>
+          <div class="round-count">${state.round}</div>
+          <p>of ${state.maxRounds} total rounds</p>
         </section>
       </aside>
     </section>
@@ -473,18 +793,32 @@ function falloutPanel() {
   const last = state.player.lastChoice;
   return `
     <div class="center-top">
-      <span class="crisis-pill ${last.golden ? "golden" : ""}"><span></span>${last.golden ? "Golden Choice" : "Fallout"}</span>
+      <span class="crisis-pill"><span></span>Fallout</span>
     </div>
-    <h2>${last.golden ? "Smart move. The board is breathing again." : "The board report is mixed."}</h2>
+    <h2>The board report is in.</h2>
     <p class="scenario-detail">${last.explain}</p>
     <div class="impact-grid">
-      <div class="${last.cash >= 0 ? "up" : "down"}"><b>Cash</b><strong>${signed(last.cash)}</strong></div>
-      <div class="${last.hype >= 0 ? "up" : "down"}"><b>Hype</b><strong>${signed(last.hype)}</strong></div>
-      <div class="${last.vibe >= 0 ? "up" : "down"}"><b>Staff Vibe</b><strong>${signed(last.vibe)}</strong></div>
+      ${impactTile("Cash", "cash", last)}
+      ${impactTile("Hype", "hype", last)}
+      ${impactTile("Staff Vibe", "vibe", last)}
     </div>
     <div class="action-row">
       <button class="btn ghost" onclick="restart()">End Run</button>
       <button class="btn" onclick="nextRound()">Next Round</button>
+    </div>
+  `;
+}
+
+function impactTile(label, key, last) {
+  const finalValue = last[key];
+  const rawValue = last.rawImpact?.[key] ?? finalValue;
+  const changed = rawValue !== finalValue;
+  return `
+    <div class="${finalValue >= 0 ? "up" : "down"} ${changed ? "perk-adjusted" : ""}">
+      <b>${label}</b>
+      <strong class="${changed ? "impact-number animated" : "impact-number"}">
+        ${changed ? `<span class="before">${signed(rawValue)}</span><span class="after">${signed(finalValue)}</span>` : signed(finalValue)}
+      </strong>
     </div>
   `;
 }
@@ -510,12 +844,17 @@ function perkPicker() {
 
 function finalPanel() {
   const fired = state.player.fired;
+  const award = finalAward();
   return `
     <div class="center-top">
-      <span class="crisis-pill ${fired ? "" : "golden"}"><span></span>Final Report</span>
+      <span class="crisis-pill ${fired ? "" : "bonus"}"><span></span>Final Report</span>
     </div>
-    <h2>${fired ? "The board fired you." : `${grade()} finish.`}</h2>
-    <p class="scenario-detail">${fired ? "One of your three core meters hit zero. That ends the company run." : `You finished with ${companyHealth()} total company health and ${state.history.filter((item) => item.golden).length} Golden Choices.`}</p>
+    <h2>${award.badge}</h2>
+    <p class="scenario-detail">${award.copy}</p>
+    <div class="award-card">
+      <b>${award.tier}</b>
+      <span>${award.percentile}</span>
+    </div>
     <div class="impact-grid final">
       <div><b>Cash</b><strong>${state.player.cash}%</strong></div>
       <div><b>Hype</b><strong>${state.player.hype}%</strong></div>
@@ -525,16 +864,6 @@ function finalPanel() {
       <button class="btn" onclick="restart()">New Game</button>
     </div>
   `;
-}
-
-function historyList() {
-  if (!state.history.length) return `<p class="empty">No decisions yet.</p>`;
-  return state.history.slice(0, 4).map((item) => `
-    <div class="history-item">
-      <b>R${item.round}</b>
-      <span>${item.golden ? "Golden" : item.label}</span>
-    </div>
-  `).join("");
 }
 
 function tick() {

@@ -1,20 +1,19 @@
 :root {
   color-scheme: light;
-  --bg: #f6f8fb;
+  --bg: #f8fafc;
   --card: #ffffff;
   --ink: #111827;
   --muted: #7b8798;
-  --line: #e7edf5;
-  --line-strong: #d9e2ee;
+  --line: #e9eef6;
+  --line-strong: #dbe4f0;
   --blue: #4f63f3;
   --blue-soft: #eef2ff;
   --cash: #45c58a;
   --hype: #f0526f;
   --vibe: #5a8dee;
-  --gold: #f5a524;
   --green-soft: #ecfdf5;
   --red-soft: #fff1f3;
-  --shadow: 0 22px 55px rgba(36, 47, 74, 0.08);
+  --shadow: 0 24px 60px rgba(28, 40, 68, 0.08);
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
@@ -199,17 +198,17 @@ select:focus {
 
 .app-shell {
   min-height: 100vh;
-  padding-bottom: 48px;
+  padding-bottom: 56px;
 }
 
 .topbar {
-  min-height: 92px;
+  min-height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 18px 44px;
-  background: rgba(255, 255, 255, 0.9);
+  padding: 10px 26px;
+  background: rgba(255, 255, 255, 0.94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(18px);
   position: sticky;
@@ -220,40 +219,30 @@ select:focus {
 .brandmark {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 18px;
 }
 
 .plain-link {
   padding: 0;
   background: transparent;
   color: var(--ink);
-  font-size: 30px;
+  font-size: 25px;
   font-weight: 1000;
   letter-spacing: 0;
 }
 
-.round-pill,
 .company-pill {
   border: 1px solid var(--line-strong);
   background: white;
   box-shadow: 0 8px 18px rgba(36, 47, 74, 0.08);
 }
 
-.round-pill {
-  border-radius: 999px;
-  padding: 12px 24px;
-  color: var(--blue);
-  background: var(--blue-soft);
-  font-weight: 950;
-  text-transform: uppercase;
-}
-
 .company-pill {
-  min-height: 58px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 0 22px;
+  padding: 0 18px;
   border-radius: 999px;
 }
 
@@ -273,19 +262,22 @@ select:focus {
 }
 
 .company-pill strong {
-  font-size: 20px;
+  font-size: 18px;
 }
 
 .game-grid {
+  width: min(1360px, 100%);
+  margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(250px, 300px) minmax(420px, 1fr) minmax(280px, 340px);
+  grid-template-columns: minmax(250px, 308px) minmax(460px, 1fr) minmax(260px, 308px);
   gap: 32px;
   align-items: start;
-  padding: 42px 44px;
+  padding: 34px 26px;
 }
 
 .panel {
   padding: 28px;
+  border-radius: 28px;
 }
 
 .eyebrow {
@@ -369,8 +361,8 @@ select:focus {
 }
 
 .crisis-card {
-  min-height: 680px;
-  padding: 44px;
+  min-height: 634px;
+  padding: 40px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -384,19 +376,20 @@ select:focus {
   justify-content: center;
   align-items: center;
   gap: 18px;
-  margin-bottom: 28px;
+  margin-bottom: 26px;
 }
 
 .crisis-pill {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 22px;
+  padding: 10px 18px;
   border-radius: 999px;
   color: #db3455;
   background: #fff2f4;
   border: 1px solid #ffd9e0;
   font-weight: 950;
+  font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -408,12 +401,6 @@ select:focus {
   background: currentColor;
 }
 
-.crisis-pill.golden {
-  color: #9a6500;
-  background: #fff7e5;
-  border-color: #ffe2a8;
-}
-
 .crisis-pill.bonus {
   color: var(--blue);
   background: var(--blue-soft);
@@ -421,8 +408,8 @@ select:focus {
 }
 
 .timer {
-  min-width: 58px;
-  height: 46px;
+  min-width: 52px;
+  height: 40px;
   display: grid;
   place-items: center;
   border-radius: 999px;
@@ -433,10 +420,10 @@ select:focus {
 
 .crisis-card h2 {
   margin: 0 auto;
-  max-width: 880px;
+  max-width: 760px;
   text-align: center;
-  font-size: clamp(34px, 4vw, 56px);
-  line-height: 1.12;
+  font-size: clamp(30px, 3vw, 42px);
+  line-height: 1.2;
   letter-spacing: 0;
 }
 
@@ -452,14 +439,14 @@ select:focus {
 .choices {
   display: grid;
   gap: 16px;
-  margin: 46px auto 0;
+  margin: 42px auto 0;
   width: min(820px, 100%);
 }
 
 .choice {
-  min-height: 78px;
+  min-height: 72px;
   display: grid;
-  grid-template-columns: 46px 1fr auto;
+  grid-template-columns: 42px 1fr;
   gap: 16px;
   align-items: center;
   padding: 18px 22px;
@@ -467,7 +454,7 @@ select:focus {
   border-radius: 18px;
   color: #35445a;
   background: white;
-  border: 2px solid var(--line);
+  border: 1px solid var(--line);
   transition: 160ms ease;
 }
 
@@ -487,16 +474,11 @@ select:focus {
 
 .choice strong {
   color: #334155;
-  font-size: 20px;
+  font-size: 19px;
 }
 
 .choice small {
-  justify-self: end;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: #f2f5f9;
-  color: #7a8799;
-  font-weight: 850;
+  display: none;
 }
 
 .action-row {
@@ -532,52 +514,51 @@ select:focus {
   line-height: 1.45;
 }
 
-.status-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-
-.status-grid span {
-  padding: 12px;
-  border-radius: 16px;
-  background: #f5f7fb;
-  text-align: center;
-  font-weight: 900;
-}
-
 .perk-card {
-  background: #fffaf0;
-  border-color: #ffe8af;
+  background: white;
+  border-color: var(--line);
+}
+
+.perk-card.perk-pulse {
+  animation: activePerkPulse 2800ms ease both;
 }
 
 .perk-card strong {
   display: block;
-  margin: 18px 0 8px;
-  color: #9a5b0a;
-  font-size: 22px;
-}
-
-.history-card {
-  display: grid;
-  gap: 12px;
-}
-
-.history-item {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 10px;
-  align-items: center;
-  padding: 12px;
+  margin: 18px 0 10px;
+  padding: 14px 16px;
+  border: 1px solid #dfe6ff;
   border-radius: 16px;
-  background: #f7f9fc;
-  color: #647086;
-  font-weight: 850;
+  color: var(--blue);
+  background: #f6f8ff;
+  font-size: 20px;
+  text-align: center;
 }
 
-.history-item b {
+.round-card {
+  display: grid;
+  gap: 10px;
+}
+
+.round-count {
+  margin-top: 8px;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
   color: var(--blue);
+  background: var(--blue-soft);
+  font-size: 46px;
+  line-height: 1;
+  font-weight: 1000;
+}
+
+.round-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+  font-weight: 800;
 }
 
 .impact-grid {
@@ -618,6 +599,58 @@ select:focus {
   background: var(--red-soft);
   border-color: #fecdd3;
   color: #be123c;
+}
+
+.impact-grid .perk-adjusted {
+  animation: perkTileNudge 2800ms ease both;
+}
+
+.impact-number {
+  position: relative;
+  min-width: 72px;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+}
+
+.impact-number.animated .before,
+.impact-number.animated .after {
+  grid-area: 1 / 1;
+}
+
+.impact-number.animated .before {
+  animation: impactBefore 2800ms ease both;
+}
+
+.impact-number.animated .after {
+  opacity: 0;
+  transform: translateY(10px) scale(0.92);
+  animation: impactAfter 2800ms ease both;
+}
+
+.award-card {
+  width: min(620px, 100%);
+  margin: 28px auto 0;
+  display: grid;
+  gap: 8px;
+  padding: 20px;
+  border-radius: 22px;
+  color: #3730a3;
+  background: linear-gradient(135deg, #eef2ff, #ffffff);
+  border: 1px solid #cbd5ff;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(79, 99, 243, 0.12);
+  animation: awardPop 620ms ease both;
+}
+
+.award-card b {
+  font-size: 22px;
+  font-weight: 1000;
+}
+
+.award-card span {
+  color: #647086;
+  font-weight: 900;
 }
 
 .perk-list {
@@ -664,7 +697,7 @@ select:focus {
   right: 0;
   bottom: 0;
   overflow: hidden;
-  min-height: 42px;
+  min-height: 46px;
   display: flex;
   align-items: center;
   color: white;
@@ -673,16 +706,79 @@ select:focus {
 
 .newsbar div {
   display: flex;
-  gap: 40px;
+  gap: 52px;
   white-space: nowrap;
   padding-left: 100%;
   animation: ticker 28s linear infinite;
-  font-weight: 850;
+  font-weight: 900;
 }
 
 @keyframes ticker {
   from { transform: translateX(0); }
   to { transform: translateX(-100%); }
+}
+
+@keyframes awardPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes impactBefore {
+  0%, 68% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  82%, 100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.9);
+  }
+}
+
+@keyframes impactAfter {
+  0%, 68% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  86%, 100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes perkTileNudge {
+  0%, 68% {
+    transform: scale(1);
+  }
+  82% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes activePerkPulse {
+  0%, 66% {
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+    transform: scale(1);
+  }
+  82% {
+    border-color: #aebcff;
+    box-shadow: 0 18px 42px rgba(79, 99, 243, 0.22);
+    transform: scale(1.025);
+  }
+  100% {
+    border-color: var(--line);
+    box-shadow: var(--shadow);
+    transform: scale(1);
+  }
 }
 
 @media (max-width: 1180px) {
