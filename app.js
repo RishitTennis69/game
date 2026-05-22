@@ -384,8 +384,146 @@ const perks = [
   { name: "Pizza Friday", cost: 14, desc: "Gain +3 Staff Vibe each round. Staff Vibe losses are softened by 25%.", apply: "vibeShield" }
 ];
 
+const simpleChoiceLabels = {
+  "Push chicken sandwiches in affected stores": "Sell chicken instead",
+  "Tell teams to say everything is normal": "Pretend nothing is wrong",
+  "Offer a small credit for unavailable items": "Give small credits",
+  "Run a national discount anyway": "Run a big discount",
+  "Disable pickup-time estimates for one day": "Hide pickup times",
+  "Refund affected orders and publish an app fix": "Refund orders and fix the app",
+  "Have stores remake any disputed order": "Remake problem orders",
+  "Send a lighthearted apology email": "Send an apology email",
+  "Cut late-night hours in low-volume stores": "Close slow stores earlier",
+  "Offer bonuses during the busiest windows": "Pay bonuses for busy shifts",
+  "Ask managers to cover gaps personally": "Make managers cover shifts",
+  "Launch an ad about faster service": "Advertise faster service",
+  "Give credits and share when it will be fixed": "Give credits and a fix time",
+  "Tell viewers to restart their routers": "Blame the viewer's internet",
+  "Move the premiere globally by one hour": "Delay the premiere one hour",
+  "Buy emergency ads for the show": "Buy more ads",
+  "Add a cheap extra-account option": "Offer a cheap extra account",
+  "Increase pop-up frequency": "Show more pop-ups",
+  "Pause enforcement for one weekend": "Pause the rule for a weekend",
+  "Publish a long legal FAQ": "Post a legal FAQ",
+  "Announce the delay and share previews": "Announce it and share previews",
+  "Keep the release date until the last minute": "Wait to admit the delay",
+  "Cut two episodes to hit the date": "Cut episodes to finish faster",
+  "Announce three unrelated renewals": "Distract fans with other news",
+  "Explain the issue and update the range estimate": "Explain it and update range",
+  "Say drivers misunderstand winter range": "Say drivers are confused",
+  "Offer free inspections to everyone": "Offer free inspections",
+  "Ignore it until temperatures rise": "Wait for warmer weather",
+  "Send repair teams to the busiest routes": "Fix the busiest chargers",
+  "Recommend traveling at off-peak hours": "Tell drivers to travel later",
+  "Temporarily lower charging prices": "Lower charging prices",
+  "Promote home charging accessories": "Sell home chargers",
+  "Set a real target and fix factory bottlenecks": "Fix factory bottlenecks",
+  "Require weekend shifts until targets are met": "Require weekend shifts",
+  "Blame a supplier in the earnings call": "Blame the supplier",
+  "Cut prices to boost order volume": "Cut prices",
+  "Add more cashiers at busy times": "Add more cashiers",
+  "Ask cashiers to skip breaks during rushes": "Skip breaks during rushes",
+  "Push guests toward self-checkout only": "Push self-checkout",
+  "Post a statement about high demand": "Post an explanation",
+  "Run a fair second-chance raffle": "Run a second-chance raffle",
+  "Celebrate the sellout publicly": "Celebrate the sellout",
+  "Send all complaints to local stores": "Send complaints to stores",
+  "Restock without purchase limits": "Restock with no limits",
+  "Show better substitute options in the app": "Show better substitutes",
+  "Tell guests substitutions are never guaranteed": "Say substitutes are not promised",
+  "Give every miss a discount code": "Give discount codes",
+  "Ask pickers to call guests manually": "Call customers by hand",
+  "Slow online orders and add staff": "Slow orders and add staff",
+  "Offer refunds on all delayed orders": "Refund delayed orders",
+  "Pause all digital orders for the evening": "Pause online orders tonight",
+  "Ask the line to work faster": "Tell staff to work faster",
+  "Retrain staff and fix bad orders": "Retrain staff and fix orders",
+  "Tell staff to use smaller scoops": "Use smaller scoops",
+  "Make a joking video response": "Make a joke video",
+  "Ignore the trend for a week": "Ignore it",
+  "Switch suppliers and warn stores": "Switch suppliers",
+  "Keep using the supplier during review": "Keep using the supplier",
+  "Drop affected toppings nationwide": "Remove the toppings",
+  "Say nothing unless customers ask": "Say nothing",
+  "Release a fix and check batteries": "Fix it and check batteries",
+  "Tell support to close tickets faster": "Close tickets faster",
+  "Promote a discounted charger bundle": "Sell discounted chargers",
+  "Wait for the next scheduled update": "Wait for the next update",
+  "Give real ship dates and upgrade urgent orders": "Give real dates and upgrades",
+  "Keep accepting orders with vague estimates": "Keep taking orders",
+  "Shift all units to retail stores first": "Send laptops to stores first",
+  "Offer accessories as compensation": "Offer free accessories",
+  "Make privacy settings clearer": "Make settings clearer",
+  "Keep the feature buried in settings": "Hide it in settings",
+  "Turn the feature off for everyone": "Turn it off",
+  "Ask legal to write the explanation": "Use legal wording",
+  "Sort pickup orders by time": "Sort pickup orders",
+  "Ask baristas to call every name louder": "Call names louder",
+  "Turn off mobile ordering in busy stores": "Turn off mobile orders",
+  "Send apology stars to all mobile users": "Send apology rewards",
+  "Advertise only drinks stores can make": "Only advertise available drinks",
+  "Keep national ads running unchanged": "Keep the ads running",
+  "Offer free upgrades on substitutes": "Offer free upgrades",
+  "Blame unusual demand": "Blame high demand",
+  "Post schedules earlier and help managers": "Post schedules earlier",
+  "Offer a small bonus for last-minute shifts": "Pay last-minute bonuses",
+  "Tell stores to solve it locally": "Let each store handle it",
+  "Reduce hours in stores with callouts": "Cut hours at short-staffed stores",
+  "Share new launch dates by region": "Share new launch dates",
+  "Keep the original date online": "Keep the old date online",
+  "Move all stock to the largest markets": "Send stock to big markets",
+  "Offer early access to loyalty members only": "Give loyalty members first access",
+  "Help the factory fix the overtime problem": "Help fix overtime",
+  "Continue production while investigating": "Keep making products",
+  "Drop the supplier immediately": "Drop the supplier",
+  "Release a values statement": "Post a values statement",
+  "Undo the update and restore the data": "Undo it and restore data",
+  "Tell users to reconnect devices manually": "Make users reconnect devices",
+  "Offer a badge for affected users": "Offer a badge",
+  "Wait for the next weekly release": "Wait a week",
+  "Open help desks and give hotel vouchers first": "Open help desks and give hotels",
+  "Tell passengers to use the app only": "Tell people to use the app",
+  "Cancel more flights preemptively": "Cancel more flights early",
+  "Post weather maps on social media": "Post weather maps",
+  "Track bags and deliver them for free": "Track and deliver bags",
+  "Wait for passengers to file claims": "Wait for claims",
+  "Hold flights until bags are loaded": "Hold flights for bags",
+  "Offer miles instead of delivery": "Offer miles",
+  "Admit the mistake and offer the same refund rules": "Admit it and refund fairly",
+  "Call it an operational constraint": "Use a vague explanation",
+  "Ask crews to extend duty time": "Ask crews to work longer",
+  "Move passengers to partner airlines only": "Use partner airlines",
+  "Focus on key items and explain substitutes": "Focus on key items",
+  "Keep selling the full menu or catalog": "Keep selling everything",
+  "Discount whatever inventory is left": "Discount what is left",
+  "Wait for the supplier to catch up": "Wait for the supplier",
+  "Explain the price change clearly": "Explain the price change",
+  "Deny the leak until launch day": "Deny the leak",
+  "Cancel the change completely": "Cancel the change",
+  "Offer a one-week promo code": "Offer a promo code",
+  "Undo the update and share a fix plan": "Undo it and share a plan",
+  "Tell users to reinstall the app": "Tell users to reinstall",
+  "Keep the update live for more data": "Keep the update live",
+  "Send a cheerful apology notification": "Send an apology",
+  "Add extra help and protect breaks": "Add help and keep breaks",
+  "Ask managers to motivate harder": "Tell managers to push harder",
+  "Reduce service hours across the board": "Reduce service hours",
+  "Offer a thank-you post on social media": "Post a thank-you",
+  "Pull bad batches and explain replacements": "Pull bad batches",
+  "Handle complaints one by one": "Handle complaints one by one",
+  "Quietly discount the affected batch": "Discount the bad batch",
+  "Remove the entire product line": "Remove the whole product",
+  "Pause the ads and review them": "Pause and review the ads",
+  "Keep the campaign live unchanged": "Keep the ads live",
+  "End the partnership immediately": "End the partnership",
+  "Move the campaign to quieter channels": "Move the ads quietly",
+  "Explain the policy with examples": "Explain with examples",
+  "Ask support to explain it case by case": "Make support explain it",
+  "Drop the policy entirely": "Drop the policy",
+  "Hide the policy in longer terms": "Hide it in the terms"
+};
+
 const app = document.querySelector("#app");
-const roundSeconds = 30;
 
 let state = {
   screen: "start",
@@ -393,7 +531,6 @@ let state = {
   phase: "choice",
   round: 1,
   maxRounds: 10,
-  time: roundSeconds,
   selected: null,
   player: null,
   history: [],
@@ -425,7 +562,6 @@ function startGame(type = "solo", brandIndex = 0, name = "CEO") {
     phase: "choice",
     round: 1,
     maxRounds: type === "solo" ? 10 : 12,
-    time: roundSeconds,
     selected: null,
     player: {
       name: name.trim() || "CEO",
@@ -521,12 +657,12 @@ function resolveRound() {
 
   state.history.unshift({
     round: state.round,
-    title: scenario.title,
-    label: choice.label,
+    title: simpleTitle(scenario.title),
+    label: simpleChoiceLabel(choice.label),
     cash: state.player.lastChoice.cash,
     hype: state.player.lastChoice.hype,
     vibe: state.player.lastChoice.vibe,
-    explain: choice.explain
+    explain: simpleFallout(state.player.lastChoice)
   });
 
   state.ticker.unshift(choiceHeadline(choice, state.player.lastChoice));
@@ -543,7 +679,6 @@ function nextRound() {
   }
 
   state.round += 1;
-  state.time = roundSeconds;
   state.phase = state.round === 3 && !state.player.perk ? "perk" : "choice";
   applyPerRoundEffects();
   render();
@@ -567,6 +702,62 @@ function restart() {
   render();
 }
 
+function simpleTitle(title) {
+  return title
+    .replace("Some stores are running out of beef.", "Stores are running out of beef.")
+    .replace("Customers do not understand", "Customers are confused by")
+    .replace("A new personalization feature feels unclear.", "A new feature is confusing.")
+    .replace("A supplier factory has an overtime problem.", "A factory has an overtime problem.")
+    .replace("A small batch of products has a quality problem.", "Some products have a quality problem.")
+    .replace("A new policy is confusing loyal customers.", "A new policy is confusing customers.");
+}
+
+function simpleDetail(detail) {
+  const lower = detail.toLowerCase();
+  if (lower.includes("employees") || lower.includes("workers") || lower.includes("baristas") || lower.includes("staff")) {
+    return "Workers are stressed, and customers are starting to notice.";
+  }
+  if (lower.includes("passengers") || lower.includes("flights") || lower.includes("bags")) {
+    return "Travelers are stuck, and your team needs a clear plan.";
+  }
+  if (lower.includes("customers") || lower.includes("fans") || lower.includes("drivers") || lower.includes("users") || lower.includes("guests")) {
+    return "Customers are upset. What do you do?";
+  }
+  if (lower.includes("stores") || lower.includes("locations")) {
+    return "Stores need a simple plan fast.";
+  }
+  return "Something went wrong. Pick the best response.";
+}
+
+function simpleChoiceLabel(label) {
+  return simpleChoiceLabels[label] || label
+    .replace(" affected", "")
+    .replace(" temporarily", "")
+    .replace(" immediately", "")
+    .replace(" publicly", "")
+    .replace(" nationwide", "")
+    .replace(" during rushes", "")
+    .replace(" for one day", "")
+    .replace(" for the evening", "")
+    .replace(" until targets are met", "")
+    .replace(" with vague estimates", "");
+}
+
+function simpleFallout(last) {
+  const ups = [];
+  const downs = [];
+  if (last.cash > 0) ups.push("Cash");
+  if (last.hype > 0) ups.push("Hype");
+  if (last.vibe > 0) ups.push("Staff Vibe");
+  if (last.cash < 0) downs.push("Cash");
+  if (last.hype < 0) downs.push("Hype");
+  if (last.vibe < 0) downs.push("Staff Vibe");
+  if (ups.length && downs.length) return `This helps ${ups.join(", ")} but hurts ${downs.join(", ")}.`;
+  if (ups.length) return `This helps ${ups.join(", ")}.`;
+  if (downs.length) return `This hurts ${downs.join(", ")}.`;
+  return "This keeps everything about the same.";
+}
+
 function signed(value) {
   return value > 0 ? `+${value}` : `${value}`;
 }
@@ -578,7 +769,7 @@ function impactPhrase(label, value) {
 }
 
 function choiceHeadline(choice, impact) {
-  return `${state.player.brand.name}: ${choice.label}. ${[
+  return `${state.player.brand.name}: ${simpleChoiceLabel(choice.label)}. ${[
     impactPhrase("Cash", impact.cash),
     impactPhrase("Hype", impact.hype),
     impactPhrase("Staff Vibe", impact.vibe)
@@ -689,7 +880,7 @@ function startScreen() {
           </div>
         </div>
         <div class="preview-alert">Crisis preview</div>
-        <h2 data-preview-crisis>${firstCrisis.title}</h2>
+        <h2 data-preview-crisis>${simpleTitle(firstCrisis.title)}</h2>
         <div class="preview-stats">
           <div>
             <span>Cash</span>
@@ -730,7 +921,7 @@ function chooseLandingBrand(index) {
   }
   if (previewMark && brand) previewMark.textContent = brand.mark;
   if (previewName && brand) previewName.textContent = brand.name;
-  if (previewCrisis && brand) previewCrisis.textContent = brand.crises[0].title;
+  if (previewCrisis && brand) previewCrisis.textContent = simpleTitle(brand.crises[0].title);
   const selectedButton = buttons[index];
   if (selectedButton) {
     selectedButton.offsetHeight;
@@ -823,15 +1014,14 @@ function choicePanel() {
   return `
     <div class="center-top">
       <span class="crisis-pill"><span></span>Active Crisis</span>
-      <div class="timer">${state.time}</div>
     </div>
-    <h2>${scenario.title}</h2>
-    <p class="scenario-detail">${scenario.detail}</p>
+    <h2>${simpleTitle(scenario.title)}</h2>
+    <p class="scenario-detail">${simpleDetail(scenario.detail)}</p>
     <div class="choices">
       ${scenario.choices.map((choice, index) => `
         <button class="choice ${state.selected === index ? "selected" : ""}" onclick="choose(${index})">
           <span class="choice-letter">${String.fromCharCode(65 + index)}</span>
-          <strong>${choice.label}</strong>
+          <strong>${simpleChoiceLabel(choice.label)}</strong>
           <small>${choice.type}</small>
         </button>
       `).join("")}
@@ -850,7 +1040,7 @@ function falloutPanel() {
       <span class="crisis-pill"><span></span>Fallout</span>
     </div>
     <h2>The board report is in.</h2>
-    <p class="scenario-detail">${last.explain}</p>
+    <p class="scenario-detail">${simpleFallout(last)}</p>
     <div class="impact-grid">
       ${impactTile("Cash", "cash", last)}
       ${impactTile("Hype", "hype", last)}
@@ -920,17 +1110,8 @@ function finalPanel() {
   `;
 }
 
-function tick() {
-  if (state.screen === "game" && state.phase === "choice") {
-    state.time -= 1;
-    if (state.time <= 0) resolveRound();
-    else render();
-  }
-}
-
 function render() {
   app.innerHTML = state.screen === "start" ? startScreen() : gameView();
 }
 
-setInterval(tick, 1000);
 render();

@@ -608,17 +608,6 @@ select:focus {
   border-color: #ccd5ff;
 }
 
-.timer {
-  min-width: 52px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: #101827;
-  color: white;
-  font-weight: 1000;
-}
-
 .crisis-card h2 {
   margin: 0 auto;
   max-width: 760px;
