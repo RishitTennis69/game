@@ -643,14 +643,12 @@ function finalAward() {
 }
 
 function startScreen() {
+  const firstBrand = brands[0];
+  const firstCrisis = firstBrand.crises[0];
   return `
     <main class="landing">
       <section class="landing-copy">
-        <div class="logo-row">
-          <div class="logo">CEO</div>
-          <span>If I was the CEO of...</span>
-        </div>
-        <h1>If I was the CEO of...</h1>
+        <h1>If I would be CEO of...</h1>
         <div class="brand-picker-hero" aria-label="Choose a brand">
           ${brands.map((brand, index) => `
             <button
@@ -664,44 +662,75 @@ function startScreen() {
             </button>
           `).join("")}
         </div>
-        <div class="mode-cards">
-          <button class="mode-card active" data-type="solo">
-            <strong>Solo Mode</strong>
-          </button>
-          <button class="mode-card locked" type="button">
-            <strong>Classroom Multiplayer</strong>
-          </button>
-        </div>
-      </section>
-      <section class="setup-card">
-        <div class="eyebrow">New Game</div>
-        <h2>Choose your company</h2>
-        <form onsubmit="handleStart(event)" class="setup-form">
+        <form onsubmit="handleStart(event)" class="landing-start-form">
+          <input type="hidden" name="brand" value="0" />
           <label>
             CEO name
             <input name="name" maxlength="18" placeholder="Your name" autocomplete="off" />
           </label>
-          <label>
-            Brand
-            <select name="brand" onchange="chooseLandingBrand(Number(this.value), true)">
-              ${brands.map((brand, index) => `<option value="${index}">${brand.name}</option>`).join("")}
-            </select>
-          </label>
+          <div class="mode-cards solo-mode">
+            <button class="mode-card active" type="button" data-type="solo">
+              <strong>Solo Mode</strong>
+            </button>
+            <button class="mode-card locked" type="button">
+              <strong>Classroom Multiplayer</strong>
+            </button>
+          </div>
           <button class="btn" type="submit">Start Solo Game</button>
         </form>
+      </section>
+      <section class="landing-preview" style="--brand-color:${firstBrand.accent};">
+        <div class="preview-topline">First day as CEO</div>
+        <div class="preview-brand">
+          <span data-preview-mark>${firstBrand.mark}</span>
+          <div>
+            <p>You're running</p>
+            <strong data-preview-name>${firstBrand.name}</strong>
+          </div>
+        </div>
+        <div class="preview-alert">Crisis preview</div>
+        <h2 data-preview-crisis>${firstCrisis.title}</h2>
+        <div class="preview-stats">
+          <div>
+            <span>Cash</span>
+            <b>75</b>
+          </div>
+          <div>
+            <span>Hype</span>
+            <b>75</b>
+          </div>
+          <div>
+            <span>Staff Vibe</span>
+            <b>75</b>
+          </div>
+        </div>
       </section>
     </main>
   `;
 }
 
-function chooseLandingBrand(index, fromSelect = false) {
-  const brandSelect = document.querySelector("select[name='brand']");
+function chooseLandingBrand(index) {
+  const brandInput = document.querySelector("input[name='brand']");
   const buttons = [...document.querySelectorAll(".brand-choice")];
+  const brand = brands[index];
   buttons.forEach((button, buttonIndex) => {
     button.classList.toggle("active", buttonIndex === index);
     button.classList.remove("brand-picked");
   });
-  if (brandSelect && !fromSelect) brandSelect.value = String(index);
+  if (brandInput) brandInput.value = String(index);
+  const preview = document.querySelector(".landing-preview");
+  const previewMark = document.querySelector("[data-preview-mark]");
+  const previewName = document.querySelector("[data-preview-name]");
+  const previewCrisis = document.querySelector("[data-preview-crisis]");
+  if (preview && brand) {
+    preview.style.setProperty("--brand-color", brand.accent);
+    preview.classList.remove("preview-picked");
+    preview.offsetHeight;
+    preview.classList.add("preview-picked");
+  }
+  if (previewMark && brand) previewMark.textContent = brand.mark;
+  if (previewName && brand) previewName.textContent = brand.name;
+  if (previewCrisis && brand) previewCrisis.textContent = brand.crises[0].title;
   const selectedButton = buttons[index];
   if (selectedButton) {
     selectedButton.offsetHeight;
