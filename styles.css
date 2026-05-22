@@ -61,6 +61,57 @@ button:disabled {
   letter-spacing: 0;
 }
 
+.brand-picker-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  max-width: 760px;
+  margin-top: 26px;
+}
+
+.brand-choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 16px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #263246;
+  font-weight: 900;
+  box-shadow: 0 14px 34px rgba(28, 40, 68, 0.08);
+  transform: translateY(0);
+  animation: brandFloat 4.8s ease-in-out infinite;
+  animation-delay: calc(var(--brand-step) * -0.32s);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.brand-choice span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand-color) 14%, white);
+  color: var(--brand-color);
+  font-size: 16px;
+  font-weight: 950;
+}
+
+.brand-choice:hover,
+.brand-choice.active {
+  border-color: color-mix(in srgb, var(--brand-color) 40%, var(--line));
+  background: color-mix(in srgb, var(--brand-color) 7%, white);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--brand-color) 18%, transparent);
+  transform: translateY(-3px);
+}
+
+.brand-choice.brand-picked {
+  animation: brandPick 620ms cubic-bezier(0.2, 1.5, 0.3, 1) both;
+}
+
 .danger-text {
   color: #e11d48;
 }
@@ -133,6 +184,28 @@ button:disabled {
 
 .mode-card.locked {
   opacity: 0.72;
+}
+
+@keyframes brandFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes brandPick {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  45% {
+    transform: translateY(-8px) scale(1.08);
+  }
+  100% {
+    transform: translateY(-3px) scale(1);
+  }
 }
 
 .setup-card,

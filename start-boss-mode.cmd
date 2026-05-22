@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-echo Boss Mode is starting...
+echo If I was the CEO of... is starting...
 echo.
 echo Open this link in your browser:
 echo http://127.0.0.1:5173

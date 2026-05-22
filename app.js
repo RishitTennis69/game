@@ -594,7 +594,7 @@ function perkDescription(player = state.player) {
 function grade() {
   const score = companyHealth();
   if (state.player.fired) return "Fired";
-  if (score >= 85) return "Boss Mode";
+  if (score >= 85) return "CEO Legend";
   if (score >= 75) return "Board Favorite";
   if (score >= 60) return "Stable CEO";
   return "Barely Survived";
@@ -647,10 +647,23 @@ function startScreen() {
     <main class="landing">
       <section class="landing-copy">
         <div class="logo-row">
-          <div class="logo">BM</div>
-          <span>Boss Mode</span>
+          <div class="logo">CEO</div>
+          <span>If I was the CEO of...</span>
         </div>
-        <h1>Run a famous brand through <span class="danger-text">ten very bad days.</span></h1>
+        <h1>If I was the CEO of...</h1>
+        <div class="brand-picker-hero" aria-label="Choose a brand">
+          ${brands.map((brand, index) => `
+            <button
+              class="brand-choice ${index === 0 ? "active" : ""}"
+              type="button"
+              onclick="chooseLandingBrand(${index})"
+              style="--brand-color:${brand.accent}; --brand-step:${index};"
+            >
+              <span>${brand.mark}</span>
+              ${brand.name}
+            </button>
+          `).join("")}
+        </div>
         <div class="mode-cards">
           <button class="mode-card active" data-type="solo">
             <strong>Solo Mode</strong>
@@ -670,7 +683,7 @@ function startScreen() {
           </label>
           <label>
             Brand
-            <select name="brand">
+            <select name="brand" onchange="chooseLandingBrand(Number(this.value), true)">
               ${brands.map((brand, index) => `<option value="${index}">${brand.name}</option>`).join("")}
             </select>
           </label>
@@ -679,6 +692,21 @@ function startScreen() {
       </section>
     </main>
   `;
+}
+
+function chooseLandingBrand(index, fromSelect = false) {
+  const brandSelect = document.querySelector("select[name='brand']");
+  const buttons = [...document.querySelectorAll(".brand-choice")];
+  buttons.forEach((button, buttonIndex) => {
+    button.classList.toggle("active", buttonIndex === index);
+    button.classList.remove("brand-picked");
+  });
+  if (brandSelect && !fromSelect) brandSelect.value = String(index);
+  const selectedButton = buttons[index];
+  if (selectedButton) {
+    selectedButton.offsetHeight;
+    selectedButton.classList.add("brand-picked");
+  }
 }
 
 function handleStart(event) {
@@ -693,7 +721,7 @@ function appShell(content) {
     <main class="app-shell">
       <header class="topbar">
         <div class="brandmark">
-          <button class="plain-link" onclick="restart()">Boss Mode.</button>
+          <button class="plain-link" onclick="restart()">If I was the CEO of...</button>
         </div>
         <div class="company-pill">
           <span>CEO of</span>
