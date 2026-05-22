@@ -650,16 +650,13 @@ function startScreen() {
           <div class="logo">BM</div>
           <span>Boss Mode</span>
         </div>
-        <h1>Run a famous brand through ten very bad days.</h1>
-        <p>Solo Mode is ready for real testing: no fake classmates, no fake leaderboard, no sabotages. Just business trade-offs, timed decisions, perks, and a final CEO score.</p>
+        <h1>Run a famous brand through <span class="danger-text">ten very bad days.</span></h1>
         <div class="mode-cards">
           <button class="mode-card active" data-type="solo">
             <strong>Solo Mode</strong>
-            <span>Single-player game loop for testing and Chromebook play.</span>
           </button>
           <button class="mode-card locked" type="button">
             <strong>Classroom Multiplayer</strong>
-            <span>Needs a live room server before real student devices can join.</span>
           </button>
         </div>
       </section>
